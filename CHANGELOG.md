@@ -3,6 +3,8 @@ Changelog
 
 **unreleased**
 
+v2.0.1
+-----
 - Fixes commit links for Bitbucket Cloud repositories ([#154](https://github.com/cfarvidson/git-open/issues/154)).
 
 v2.0.0
