@@ -42,12 +42,20 @@ def test_add_commit_to_url__method():
             "https://bitbucket.org/team/project/commits/abc123",
         ),
         (
+            "https://bitbucket.org:443/team/project.git",
+            "https://bitbucket.org:443/team/project/commits/abc123",
+        ),
+        (
             "https://gitlab.com/team/project.git",
             "https://gitlab.com/team/project/commit/abc123",
         ),
         (
             "https://git.example.org/team/bitbucket.org.git",
             "https://git.example.org/team/bitbucket.org/commit/abc123",
+        ),
+        (
+            "ssh://git@[2001:db8::1]/team/project.git",
+            "https://[2001/db8//1]/team/project/commit/abc123",
         ),
     ],
 )
