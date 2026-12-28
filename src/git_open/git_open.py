@@ -3,6 +3,8 @@ import re
 import string
 import sys
 import webbrowser
+from urllib.parse import urlsplit
+
 import sh
 
 
@@ -95,7 +97,10 @@ class GitOpen(object):
 
     def add_commit_to_url(self):
         current_commit_hash = GitOpen.get_current_commit_hash()
-        self.url += "/commit/%s" % current_commit_hash
+        # Match the Cloud host, since a repository name can contain bitbucket.org.
+        host = urlsplit(self.url).hostname
+        path = "commits" if host == "bitbucket.org" else "commit"
+        self.url += "/%s/%s" % (path, current_commit_hash)
 
     def add_compare_to_url(self, target):
         current_commit_hash = GitOpen.get_current_commit_hash()
