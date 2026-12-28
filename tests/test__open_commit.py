@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import, division, print_function
 import webbrowser
+import pytest
 from .helpers import python_version_2, python_version_3
 
 if python_version_2():
@@ -27,6 +28,46 @@ def test_add_commit_to_url__method():
         assert (
             git_repo.url == "https://github.com/cfarvidson/git-open/commit/MOCKED_HASH"
         )
+
+
+@pytest.mark.parametrize(
+    "remote,expected",
+    [
+        (
+            "git@bitbucket.org:team/project.git",
+            "https://bitbucket.org/team/project/commits/abc123",
+        ),
+        (
+            "https://user@bitbucket.org/team/project.git",
+            "https://bitbucket.org/team/project/commits/abc123",
+        ),
+        (
+            "https://bitbucket.org:443/team/project.git",
+            "https://bitbucket.org:443/team/project/commits/abc123",
+        ),
+        (
+            "https://gitlab.com/team/project.git",
+            "https://gitlab.com/team/project/commit/abc123",
+        ),
+        (
+            "https://git.example.org/team/bitbucket.org.git",
+            "https://git.example.org/team/bitbucket.org/commit/abc123",
+        ),
+        (
+            "ssh://git@[2001:db8::1]/team/project.git",
+            "https://[2001/db8//1]/team/project/commit/abc123",
+        ),
+    ],
+)
+def test_commit_url_from_remote(remote, expected):
+    with (
+        patch.object(GitOpen, "get_remotes", return_value=f"origin\t{remote} (fetch)"),
+        patch.object(GitOpen, "get_current_commit_hash", return_value="abc123"),
+        patch.object(webbrowser, "open") as open_url,
+    ):
+        result = CliRunner().invoke(cli.cli, ["commit"])
+    assert result.exit_code == 0
+    open_url.assert_called_once_with(expected)
 
 
 def test_command():

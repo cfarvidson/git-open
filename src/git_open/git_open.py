@@ -95,7 +95,12 @@ class GitOpen(object):
 
     def add_commit_to_url(self):
         current_commit_hash = GitOpen.get_current_commit_hash()
-        self.url += "/commit/%s" % current_commit_hash
+        # Match the Cloud host, since a repository name can contain bitbucket.org.
+        is_cloud = self.url.lower().startswith(
+            ("https://bitbucket.org/", "https://bitbucket.org:")
+        )
+        path = "commits" if is_cloud else "commit"
+        self.url += "/%s/%s" % (path, current_commit_hash)
 
     def add_compare_to_url(self, target):
         current_commit_hash = GitOpen.get_current_commit_hash()

@@ -3,6 +3,8 @@ Changelog
 
 **unreleased**
 
+- Fixes commit links for Bitbucket Cloud repositories ([#154](https://github.com/cfarvidson/git-open/issues/154)).
+
 v2.0.0
 -----
 - Bumps all dependencies, including `sh` 1.x -> 2.x and `click` 8.0 -> 8.4
